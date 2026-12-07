@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <meta name="description" content="国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结在国行 ColorOS 16&#x2F;17 设备（未 Root）上，即便路由器或系统代理本身完全通畅，Google Play 服务与 Play 商店仍可能被 ColorOS 底层按 UID 切断网络，导致 Gmail &#x2F; Google 账号登录直接提示 「出了点问题 &#x2F;">
+<meta property="og:type" content="article">
+<meta property="og:title" content="国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结">
+<meta property="og:url" content="https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/index.html">
+<meta property="og:site_name" content="Zhengfa&#39;s Blog">
+<meta property="og:description" content="国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结在国行 ColorOS 16&#x2F;17 设备（未 Root）上，即便路由器或系统代理本身完全通畅，Google Play 服务与 Play 商店仍可能被 ColorOS 底层按 UID 切断网络，导致 Gmail &#x2F; Google 账号登录直接提示 「出了点问题 &#x2F;">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07T00:36:26.000Z">
+<meta property="article:modified_time" content="2026-12-07T00:37:20.469Z">
+<meta property="article:author" content="Zhengfa Dang">
+<meta property="article:tag" content="Zhengfa Dang 党政法 FreeWheel Tsinghua 清华">
+<meta name="twitter:card" content="summary">
+    
+    
+      
+        
+          <link rel="shortcut icon" href="/favicon.ico">
+        
+      
+      
+        
+          <link rel="icon" type="image/png" href="/favicon.ico" sizes="192x192">
+        
+      
+      
+        
+          <link rel="apple-touch-icon" sizes="180x180" href="/favicon.ico">
+        
+      
+    
+    <!-- title -->
+    <title>国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结</title>
+    <!-- styles -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <!-- persian styles -->
+    
+    <!-- rss -->
+    
+    
+	<!-- mathjax -->
+	
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+<body class="max-width mx-auto px3 ltr">
+    
+      <div id="header-post">
+  <a id="menu-icon" href="#" aria-label="Menu"><i class="fas fa-bars fa-lg"></i></a>
+  <a id="menu-icon-tablet" href="#" aria-label="Menu"><i class="fas fa-bars fa-lg"></i></a>
+  <a id="top-icon-tablet" href="#" "Top" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fas fa-chevron-up fa-lg"></i></a>
+  <span id="menu">
+    <span id="nav">
+      <ul>
+         
+          <li><a href="/">首页</a></li>
+         
+          <li><a href="/archives/">归档</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="https://github.com/zfdang/">项目</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="https://zfdang.com">关于</a></li>
+        
+      </ul>
+    </span>
+    <br/>
+    <span id="actions">
+      <ul>
+        
+        
+        <li><a class="icon" aria-label="下一篇 " href="/2026/10/voice-input-buddy/"><i class="fas fa-chevron-right" aria-hidden="true" onmouseover="$('#i-next').toggle();" onmouseout="$('#i-next').toggle();"></i></a></li>
+        
+        <li><a class="icon" aria-label="返回顶部 " href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fas fa-chevron-up" aria-hidden="true" onmouseover="$('#i-top').toggle();" onmouseout="$('#i-top').toggle();"></i></a></li>
+        <li><a class="icon" aria-label="分享文章 " href="#"><i class="fas fa-share-alt" aria-hidden="true" onmouseover="$('#i-share').toggle();" onmouseout="$('#i-share').toggle();" onclick="$('#share').toggle();return false;"></i></a></li>
+      </ul>
+      <span id="i-prev" class="info" style="display:none;">上一篇</span>
+      <span id="i-next" class="info" style="display:none;">下一篇</span>
+      <span id="i-top" class="info" style="display:none;">返回顶部</span>
+      <span id="i-share" class="info" style="display:none;">分享文章</span>
+    </span>
+    <br/>
+    <div id="share" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&text=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&title=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&is_video=false&description=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结&body=Check out this article: https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/"><i class="fas fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&title=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&title=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&title=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&title=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&name=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&t=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+    <div id="toc">
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%BD%E8%A1%8C-OPPO%EF%BC%88ColorOS%EF%BC%89%E5%85%8D-Root-%E4%BF%AE%E5%A4%8D-Google-%E8%B4%A6%E5%8F%B7%E7%99%BB%E5%BD%95%E5%A4%B1%E8%B4%A5%E4%B8%8E-Play-%E5%95%86%E5%BA%97%E6%97%A0%E6%B3%95%E6%9B%B4%E6%96%B0%E6%80%BB%E7%BB%93"><span class="toc-number">1.</span> <span class="toc-text">国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%BF%AB%E9%80%9F%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%EF%BC%88%E5%85%8D-Root%EF%BC%8CADB-%E7%9B%B4%E6%8E%A5%E6%81%A2%E5%A4%8D%EF%BC%89"><span class="toc-number">1.1.</span> <span class="toc-text">一、快速解决方案（免 Root，ADB 直接恢复）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%80%E9%94%AE%E8%A7%A3%E9%99%A4-GMS-Play-%E5%95%86%E5%BA%97%E5%BA%95%E5%B1%82%E6%96%AD%E7%BD%91%E9%99%90%E5%88%B6"><span class="toc-number">1.1.1.</span> <span class="toc-text">1. 一键解除 GMS &#x2F; Play 商店底层断网限制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%8B%A5-Play-%E5%95%86%E5%BA%97%E4%BB%8D%E6%8F%90%E7%A4%BA%E6%97%A0%E6%B3%95%E6%9B%B4%E6%96%B0-%E9%87%8D%E8%AF%95"><span class="toc-number">1.1.2.</span> <span class="toc-text">2. 若 Play 商店仍提示无法更新 &#x2F; 重试</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%AA%8C%E8%AF%81%E4%B8%8E%E9%98%B2%E5%A4%8D%E5%8F%91"><span class="toc-number">1.1.3.</span> <span class="toc-text">3. 验证与防复发</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E9%97%AE%E9%A2%98%E7%8E%B0%E8%B1%A1%E4%B8%8E%E8%AE%BE%E5%A4%87%E7%8E%AF%E5%A2%83"><span class="toc-number">1.2.</span> <span class="toc-text">二、问题现象与设备环境</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%AE%8C%E6%95%B4%E6%8E%92%E6%9F%A5%E7%BB%8F%E8%BF%87%E4%B8%8E%E6%A0%B8%E5%BF%83%E5%8F%91%E7%8E%B0"><span class="toc-number">1.3.</span> <span class="toc-text">三、完整排查经过与核心发现</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%9F%BA%E7%A1%80%E6%8E%92%E9%9B%B7%EF%BC%9A%E7%B3%BB%E7%BB%9F%E6%97%B6%E9%97%B4%E3%80%81%E5%8C%85%E7%8A%B6%E6%80%81%E4%B8%8E%E4%BB%A3%E7%90%86%E5%87%BA%E5%8F%A3%E5%9D%87%E6%AD%A3%E5%B8%B8"><span class="toc-number">1.3.1.</span> <span class="toc-text">1. 基础排雷：系统时间、包状态与代理出口均正常</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%97%A5%E5%BF%97%E5%AE%9A%E4%BD%8D%E7%9B%B4%E6%8E%A5%E6%8A%A5%E9%94%99%EF%BC%9AGMS-%E5%9C%A8-6ms-%E5%86%85%E8%A2%AB%E5%BA%95%E5%B1%82%E6%8B%92%E7%BB%9D%E8%A7%A3%E6%9E%90-DNS"><span class="toc-number">1.3.2.</span> <span class="toc-text">2. 日志定位直接报错：GMS 在 6ms 内被底层拒绝解析 DNS</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%94%81%E5%AE%9A%E5%8E%82%E5%95%86%E6%8E%A7%E5%88%B6%E5%B1%82%E4%B8%8E%E5%BC%80%E6%BA%90%E6%96%B9%E6%A1%88%E5%AF%B9%E7%85%A7"><span class="toc-number">1.3.3.</span> <span class="toc-text">3. 锁定厂商控制层与开源方案对照</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%8F%8D%E6%B1%87%E7%BC%96-Battery-apk-%E7%A0%B4%E8%A7%A3%E2%80%9C%E7%8A%B6%E6%80%81%E5%8D%A1%E6%AD%BB%E2%80%9D%E6%AD%BB%E5%BE%AA%E7%8E%AF"><span class="toc-number">1.3.4.</span> <span class="toc-text">4. 反汇编 Battery.apk 破解“状态卡死”死循环</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-Play-%E5%95%86%E5%BA%97%E6%97%A0%E6%B3%95%E6%9B%B4%E6%96%B0%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%8E%92%E6%9F%A5%E4%B8%8E%E6%94%B6%E5%B0%BE"><span class="toc-number">1.3.5.</span> <span class="toc-text">5. Play 商店无法更新的二次排查与收尾</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E9%99%84%EF%BC%9A%E5%9B%BD%E8%A1%8C%E9%81%A5%E6%B5%8B%E7%BB%84%E4%BB%B6%E6%B8%85%E7%90%86%E8%AE%B0%E5%BD%95%E4%B8%8E%E6%81%A2%E5%A4%8D%E5%91%BD%E4%BB%A4"><span class="toc-number">1.4.</span> <span class="toc-text">四、附：国行遥测组件清理记录与恢复命令</span></a></li></ol></li></ol>
+    </div>
+  </span>
+</div>
+
+    
+    <div class="content index py4">
+        
+        <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+  <header>
+    
+    <h1 class="posttitle" itemprop="name headline">
+        国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结
+    </h1>
+
+
+
+    <div class="meta">
+      <span class="author" itemprop="author" itemscope itemtype="http://schema.org/Person">
+        <span itemprop="name">Zhengfa Dang</span>
+      </span>
+      
+    <div class="postdate">
+      
+        <time datetime="2026-12-07T00:36:26.000Z" itemprop="datePublished">2026-12-07</time>
+        
+      
+    </div>
+
+
+      
+
+      
+
+    </div>
+  </header>
+  
+
+  <div class="content" itemprop="articleBody">
+    <h1 id="国行-OPPO（ColorOS）免-Root-修复-Google-账号登录失败与-Play-商店无法更新总结"><a href="#国行-OPPO（ColorOS）免-Root-修复-Google-账号登录失败与-Play-商店无法更新总结" class="headerlink" title="国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"></a>国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结</h1><p>在国行 ColorOS 16&#x2F;17 设备（未 Root）上，即便路由器或系统代理本身完全通畅，Google Play 服务与 Play 商店仍可能被 ColorOS 底层按 UID 切断网络，导致 Gmail &#x2F; Google 账号登录直接提示 <strong>「出了点问题 &#x2F; 返回并重试」</strong>，以及 Play 商店无法加载或更新应用。</p>
+<hr>
+<h2 id="一、快速解决方案（免-Root，ADB-直接恢复）"><a href="#一、快速解决方案（免-Root，ADB-直接恢复）" class="headerlink" title="一、快速解决方案（免 Root，ADB 直接恢复）"></a>一、快速解决方案（免 Root，ADB 直接恢复）</h2><blockquote>
+<p><strong>适用前提</strong>：</p>
+<ol>
+<li>手机已经处于可正常访问 Google 的网络环境中（例如路由器已配置透明代理，或本机已连接代理 VPN）；</li>
+<li>手机开启 <strong>USB 调试</strong> 并已连接电脑 <code>adb</code>；</li>
+<li>设备未 Root（适用于 ColorOS 16 &#x2F; ColorOS 17）。</li>
+</ol>
+</blockquote>
+<h3 id="1-一键解除-GMS-Play-商店底层断网限制"><a href="#1-一键解除-GMS-Play-商店底层断网限制" class="headerlink" title="1. 一键解除 GMS &#x2F; Play 商店底层断网限制"></a>1. 一键解除 GMS &#x2F; Play 商店底层断网限制</h3><p>直接复制下面整段命令在终端执行（需确保手机当前能连上 Google）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">adb shell <span class="string">&#x27;</span></span><br><span class="line"><span class="string"># 1) 清零会阻止系统自动解禁的两个 global 标记</span></span><br><span class="line"><span class="string">settings put global oplus_comm_trafficmonitor_gms_network_control 0</span></span><br><span class="line"><span class="string">settings put global oplus_user_change_gms_network_control 0</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string"># 2) 将 customize_control_cn_gms 设为 0，等待 google_restric_info 真正翻转为 1（约 5 秒）</span></span><br><span class="line"><span class="string">settings put system customize_control_cn_gms 0</span></span><br><span class="line"><span class="string">for i in $(seq 1 15); do</span></span><br><span class="line"><span class="string">  sleep 1</span></span><br><span class="line"><span class="string">  v=$(settings get secure google_restric_info)</span></span><br><span class="line"><span class="string">  echo &quot;wait 1: t+$&#123;i&#125;s google_restric_info=$v&quot;</span></span><br><span class="line"><span class="string">  [ &quot;$v&quot; = &quot;1&quot; ] &amp;&amp; break</span></span><br><span class="line"><span class="string">done</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string"># 3) 恢复 customize_control_cn_gms 为 1，让系统在有代理的环境下探测通过并翻回 0（约 5 秒）</span></span><br><span class="line"><span class="string">settings put system customize_control_cn_gms 1</span></span><br><span class="line"><span class="string">for i in $(seq 1 20); do</span></span><br><span class="line"><span class="string">  sleep 1</span></span><br><span class="line"><span class="string">  v=$(settings get secure google_restric_info)</span></span><br><span class="line"><span class="string">  echo &quot;wait 0: t+$&#123;i&#125;s google_restric_info=$v&quot;</span></span><br><span class="line"><span class="string">  [ &quot;$v&quot; = &quot;0&quot; ] &amp;&amp; break</span></span><br><span class="line"><span class="string">done</span></span><br><span class="line"><span class="string">&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="2-若-Play-商店仍提示无法更新-重试"><a href="#2-若-Play-商店仍提示无法更新-重试" class="headerlink" title="2. 若 Play 商店仍提示无法更新 &#x2F; 重试"></a>2. 若 Play 商店仍提示无法更新 &#x2F; 重试</h3><p>清理数据或刚解除断网时，Play 商店旧进程内存里可能还残留残缺的本地应用索引；非 Root 下 <code>pm clear com.android.vending</code> 会被系统权限拦截，直接强停并重启商店即可重建全机应用索引：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">adb shell am force-stop com.android.vending</span><br><span class="line">adb shell am start -n com.android.vending/.AssetBrowserActivity</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-验证与防复发"><a href="#3-验证与防复发" class="headerlink" title="3. 验证与防复发"></a>3. 验证与防复发</h3><ul>
+<li><strong>验证标准</strong>：重新打开 Gmail 添加账号，能正常加载 Google 账号密码网页而不再秒跳「出了点问题」；打开 Play 商店「管理应用和设备」能正常列出更新并完成下载安装。</li>
+<li><strong>防复发提示</strong>：如果以后手机在<strong>没有代理</strong>的网络下重启，ColorOS 开机探测 Google 失败可能再次触发封锁；回到有代理的网络后，重跑第 1 节脚本（或为本机代理客户端开启系统的「始终开启的 VPN」）即可恢复。</li>
+</ul>
+<hr>
+<h2 id="二、问题现象与设备环境"><a href="#二、问题现象与设备环境" class="headerlink" title="二、问题现象与设备环境"></a>二、问题现象与设备环境</h2><ul>
+<li><strong>设备环境</strong>：OPPO 手机（<code>PHY110</code>），国行 ColorOS <code>V17.0.0</code>（Android 17），未解锁 &#x2F; 未 Root（<code>adb shell id</code> 为 <code>uid=2000(shell)</code>）。</li>
+<li><strong>初始现象</strong>：<ul>
+<li>每次从 Gmail 登录 Google 账号时，不到 0.2 秒就弹出「出了点问题 &#x2F; 返回并重试」，清理过 Google Play 服务、Play 商店和 Gmail 的应用数据后依然如此；</li>
+<li>即使挂上 <code>v2rayNG</code> VPN，登录页依然秒报错，Play 商店在「管理应用和设备」中也一直无法更新。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="三、完整排查经过与核心发现"><a href="#三、完整排查经过与核心发现" class="headerlink" title="三、完整排查经过与核心发现"></a>三、完整排查经过与核心发现</h2><h3 id="1-基础排雷：系统时间、包状态与代理出口均正常"><a href="#1-基础排雷：系统时间、包状态与代理出口均正常" class="headerlink" title="1. 基础排雷：系统时间、包状态与代理出口均正常"></a>1. 基础排雷：系统时间、包状态与代理出口均正常</h3><p>先排除了常规故障：</p>
+<ul>
+<li><strong>系统时间与时区</strong>：自动时间同步已开启，系统时间准确；</li>
+<li><strong>组件启用状态</strong>：User 0 下 <code>com.google.android.gms</code>、<code>com.google.android.gsf</code>、<code>com.android.vending</code>、<code>com.google.android.gm</code>、<code>com.google.android.webview</code> 均已启用（<code>enabled=0</code>）并正常运行；</li>
+<li><strong>AOSP 权限与网络出口</strong>：<code>dumpsys netpolicy</code> 显示 GMS 的后台策略为 <code>ALLOW_METERED_BACKGROUND</code>、<code>effective=NONE</code>；通过 <code>adb shell curl</code> 测试 <code>accounts.google.com</code>、<code>android.clients.google.com</code>、<code>play.googleapis.com</code> 均能正常拿到 HTTP 响应。</li>
+</ul>
+<h3 id="2-日志定位直接报错：GMS-在-6ms-内被底层拒绝解析-DNS"><a href="#2-日志定位直接报错：GMS-在-6ms-内被底层拒绝解析-DNS" class="headerlink" title="2. 日志定位直接报错：GMS 在 6ms 内被底层拒绝解析 DNS"></a>2. 日志定位直接报错：GMS 在 6ms 内被底层拒绝解析 DNS</h3><p>抓取完整登录失败过程的 <code>logcat</code> 后，发现了异常的时间线：</p>
+<ol>
+<li>Gmail 登录调起 <code>com.google.android.gms/.auth.uiflows.minutemaid.MinuteMaidActivity</code>（进程 <code>com.google.android.gms.ui</code>）；</li>
+<li><code>07:58:49.966</code> 之后，主空间 GMS（<code>uid=10244</code>）调用 <code>netd</code> 解析 <code>android.googleapis.com</code>，仅 <strong>6 ms</strong> 就抛出 <code>EAI_NODATA</code>（无对应地址）：<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">W VerdictProvider: failed to get decision from server [kidb&#123;code=UNAVAILABLE, description=Unable to resolve host android.googleapis.com, cause=java.net.UnknownHostException: Unable to resolve host &quot;android.googleapis.com&quot;: No address associated with hostname</span><br><span class="line">Caused by: android.system.GaiException: android_getaddrinfo failed: EAI_NODATA (No address associated with hostname)</span><br></pre></td></tr></table></figure></li>
+<li><code>07:58:52.414</code> 紧接着出现 <code>constellation: Failed to generate IIDToken (IOException: SERVICE_NOT_AVAILABLE)</code> 与 <code>[MinuteMaidFragment] Failed to get FCM ID (bsft: 5004)</code>；</li>
+<li><code>07:58:52.455</code> WebView（同属 <code>uid=10244</code>）请求解析 <code>accounts.google.com</code>，仅 <strong>10 ms</strong> 后（<code>07:58:52.465</code>）未建立任何 TCP 连接就直接跳转到 <code>ErrorActivity</code>；</li>
+<li><strong>同一时间对照</strong>：Gmail（<code>uid=10393</code>）甚至多开空间里的 GMS（<code>uid=99910244</code>）的 DNS 与 HTTPS 请求都能正常经过代理（<code>DNS_CACHE: adddns</code>），只有主空间 <code>uid=10244</code> 与 Play 商店 <code>uid=10250</code> 的流量完全进不去代理，且毫秒级失败。</li>
+</ol>
+<blockquote>
+<p><strong>排除了一个常见误判</strong>：<code>dumpsys connectivity</code> 中曾看到 <code>uid=10244</code> 出现在 <code>Preference order: 40</code> 的规则中，核查 <code>Opt-In Uids</code> 后确认那是 Android 原生的卫星网络回退偏好，并非导致绕过代理的元凶。</p>
+</blockquote>
+<h3 id="3-锁定厂商控制层与开源方案对照"><a href="#3-锁定厂商控制层与开源方案对照" class="headerlink" title="3. 锁定厂商控制层与开源方案对照"></a>3. 锁定厂商控制层与开源方案对照</h3><p>检查系统 Settings 与厂商框架，在手机上发现了以下关键键值：</p>
+<ul>
+<li><code>global</code>: <code>oplus_comm_trafficmonitor_gms_network_control=1</code>、<code>oplus_user_change_gms_network_control=1</code></li>
+<li><code>secure</code>: <code>google_restric_info=0</code>、<code>GmsWVRestrictedSwitch=2</code></li>
+<li><code>system</code>: <code>customize_control_cn_gms=1</code></li>
+</ul>
+<p>对照同类研究 <a target="_blank" rel="noopener" href="https://github.com/LIghtJUNction/MagicNet/issues/329">LIghtJUNction&#x2F;MagicNet#329</a> 与 <code>ColorOSGMSUnrestrict</code>、<code>fcmfix-oneplus15-coloros16</code> 等资料，同时核查了 <a target="_blank" rel="noopener" href="https://github.com/zopulus/coogle">zopulus&#x2F;coogle</a>：</p>
+<ul>
+<li><code>coogle</code> 的「移除 GMS 对国行的使用限制」（<code>GmsRegionRestrictionHooker.kt</code>）是在 Root + LSPosed 下 Hook 系统服务隐藏 <code>cn.google.services</code> 特性标记，不适用于未 Root 机器，也不负责清除已写入内核的 per-UID 断网规则。</li>
+<li>真正切断 <code>uid=10244/10250</code> 网络的，是 ColorOS 的 <code>com.oplus.battery</code>（<code>GoogleRestrictionController</code>）在先前无代理探测 Google 失败时，调用 <code>OplusNetworkingControlManager.setUidPolicy(uid, 4)</code>（<code>POLICY_REJECT_ALL</code>）同时封锁了移动数据和 Wi-Fi。</li>
+<li>尝试用 ADB 直接拉起 <code>com.oplus.trafficmonitor</code> 的 <code>AppDataUsageActivity</code> 查看开关时，通过 <code>uiautomator dump</code> 确认「禁用移动数据 &#x2F; 禁用 WLAN」开关已被系统自定义过滤器（<code>pkgDataUsageForbiddenCustomFilter</code>）从界面中隐藏，页面只展示「可在后台使用数据: 开启」。</li>
+</ul>
+<h3 id="4-反汇编-Battery-apk-破解“状态卡死”死循环"><a href="#4-反汇编-Battery-apk-破解“状态卡死”死循环" class="headerlink" title="4. 反汇编 Battery.apk 破解“状态卡死”死循环"></a>4. 反汇编 <code>Battery.apk</code> 破解“状态卡死”死循环</h3><p>直接执行 <code>settings put global oplus_comm_trafficmonitor_gms_network_control 0</code> 后，主空间 GMS 依然报 <code>ERR_NAME_NOT_RESOLVED</code>。从设备拉取 <code>/system_ext/app/Battery/Battery.apk</code> 对 <code>GoogleRestrictionController</code> 字节码进行静态分析，才彻底看清它卡死的两个原因：</p>
+<ol>
+<li><strong><code>oplus_user_change_gms_network_control</code> 位掩码跳过</strong>：<br><code>GoogleRestrictionController.D()</code> 会读取 <code>global/oplus_user_change_gms_network_control</code>，按位判断包列表 <code>o</code>（包含 <code>com.android.vending</code>、<code>com.google.android.configupdater</code>、<code>com.google.android.gms</code>）中哪些被标记为“用户手动改过”。只要对应位为 <code>1</code>，<code>C()</code> 在解除限制时就会直接跳过该 UID，不调用 <code>setUidPolicy(uid, 0)</code>。</li>
+<li><strong><code>google_restric_info=0</code> 导致状态翻转条件不成立</strong>：<br><code>GoogleRestrictionController.K()</code> 只有在内部状态 <code>this.a != restricted</code>（或开机流程）时才会调用 <code>C()</code> 更新防火墙策略。由于手机上的 <code>secure/google_restric_info</code> 已经是 <code>0</code>（<code>this.a == false</code>），哪怕已经连上代理、<code>NetworkDetector</code> 探测 <code>www.google.com/generate_204</code> 返回 <code>true</code>，系统也认为“限制状态没变化”（<code>false -&gt; false</code>），从而**永远不会补发 <code>setUidPolicy(uid, 0)</code>**。</li>
+<li><strong>5 秒防抖定时器（为何第一次切换无效）</strong>：<br><code>GoogleRestrictionController$a.onChange()</code> 监听 <code>system/customize_control_cn_gms</code> 的变化并调用 <code>R()</code>；<code>R()</code> 会先 <code>removeMessages(2/3/4)</code> 再延时发送消息。首次测试时只 <code>sleep 3</code> 就恢复为 <code>1</code>，把 <code>0</code> 的消息直接覆盖取消了；改为轮询等待后，在 <strong>第 5 秒（<code>t+5s</code>）</strong> 观测到 <code>google_restric_info</code> 真正翻转为 <code>1</code>。</li>
+</ol>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    A[&quot;初始状态: 底层 policy=4(断网), google_restric_info=0&quot;] --&gt; B[&quot;清零 gms_network_control 与 user_change_gms_network_control&quot;]</span><br><span class="line">    B --&gt; C[&quot;设 customize_control_cn_gms = 0&quot;]</span><br><span class="line">    C --&gt; D[&quot;等待 ~5s (避开 Handler.removeMessages 防抖)&quot;]</span><br><span class="line">    D --&gt; E[&quot;google_restric_info 翻转为 1 (this.a = true)&quot;]</span><br><span class="line">    E --&gt; F[&quot;恢复 customize_control_cn_gms = 1&quot;]</span><br><span class="line">    F --&gt; G[&quot;NetworkDetector 经代理探测 Google 成功 (G Address Status: true)&quot;]</span><br><span class="line">    G --&gt; H[&quot;状态 1 -&gt; 0 触发 GoogleRestrictionController.C(false)&quot;]</span><br><span class="line">    H --&gt; I[&quot;OplusNetworkManagementService 放行 uid=10244 移动数据/Wi-Fi&quot;]</span><br></pre></td></tr></table></figure>
+
+<p>状态完成 <code>0 -&gt; 1 -&gt; 0</code> 翻转的瞬间，<code>logcat</code> 记录下了决定性的解封证据：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">W Battery_Restrict_Plugin: NetworkDetector: G Address Status: true, index: 0/2</span><br><span class="line">D OplusNetworkManagementService: setFirewallUidRuleForNetworkType start:oplusSetUidRuleForNetworkType 2 10244 1</span><br><span class="line">D OplusNetworkManagementService: setFirewallUidRuleForNetworkType start:oplusSetUidRuleForNetworkType 3 10244 1</span><br><span class="line">I OplusHansManager : removeFromManagedMap(), uid=10244, targetFlags=1</span><br></pre></td></tr></table></figure>
+
+<p>紧接着重试 Gmail 登录，<strong>Google 账号立即登录成功</strong>。</p>
+<h3 id="5-Play-商店无法更新的二次排查与收尾"><a href="#5-Play-商店无法更新的二次排查与收尾" class="headerlink" title="5. Play 商店无法更新的二次排查与收尾"></a>5. Play 商店无法更新的二次排查与收尾</h3><p>Gmail 恢复后，用户反馈 Play 商店（<code>com.android.vending</code>, <code>uid=10250</code>）仍无法更新，且说明路由器本身已配置透明代理，不需要本机挂 <code>v2rayNG</code>：</p>
+<ol>
+<li><strong>验证路由器直连出口</strong>：断开 <code>v2rayNG</code> 后通过 <code>adb shell curl</code> 测试，<code>www.google.com/generate_204</code>（<code>204</code>）、<code>play.googleapis.com/generate_204</code>（<code>204</code>）、<code>accounts.google.com</code>（<code>302</code>）经路由器代理（<code>198.18.x.x</code> FakeIP）全部通畅；</li>
+<li><strong>定位 Play 商店自身症结</strong>：查看 <code>Finsky</code> 日志发现它仍停留在 GMS 断网时启动的旧进程里，内存中的 <code>PackageStateRepository</code> 只扫描出 <strong>8 个包</strong>（多为刚变动过状态的系统包），向服务器查询这些非商店系统包时连续报 <code>ItemStore: getItems RPC failed</code>，界面提示 <code>No installed apps to show</code>；</li>
+<li><strong>非 Root 下重建索引</strong>：<code>pm clear com.android.vending</code> 在非 Root ADB 下会因缺少 <code>android.permission.CLEAR_APP_USER_DATA</code> 被拒绝，于是改为 <code>am force-stop com.android.vending</code> 强停后重新拉起；</li>
+<li><strong>恢复验证</strong>：新进程启动后重新扫描出全机 <strong>530 个已安装应用</strong>（<code>Installed: 530</code>），通过路由器代理正常解析 <code>services.googleapis.cn</code> 与 Play 下载 CDN，实测批量更新（如 <code>com.google.android.calendar</code>）正常下载并进入 <code>status=INSTALLING</code>，用户确认 Play 商店恢复。</li>
+</ol>
+<hr>
+<h2 id="四、附：国行遥测组件清理记录与恢复命令"><a href="#四、附：国行遥测组件清理记录与恢复命令" class="headerlink" title="四、附：国行遥测组件清理记录与恢复命令"></a>四、附：国行遥测组件清理记录与恢复命令</h2><p>排查期间另参考 <a target="_blank" rel="noopener" href="https://github.com/Eynnzerr/TelemetryCleaner">TelemetryCleaner</a> 的 OPPO&#x2F;ColorOS 清单对主空间（User 0）做了只读扫描与非 Root 清理（User 998&#x2F;999 均未安装）。由于未 Root，系统拒绝 <code>pm uninstall --user 0</code>，对可操作组件已通过 <code>pm disable-user --user 0</code> 禁用：</p>
+<table>
+<thead>
+<tr>
+<th>组件说明</th>
+<th>包名</th>
+<th>处理结果</th>
+<th>当前状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>联通 SystemHelper</td>
+<td><code>com.mobiletools.systemhelper</code></td>
+<td>卸载被拒，已禁用</td>
+<td><code>disabled-user</code></td>
+</tr>
+<tr>
+<td>电信 CTAutoRegist</td>
+<td><code>com.oppo.ctautoregist</code></td>
+<td>卸载被拒，已禁用</td>
+<td><code>disabled-user</code></td>
+</tr>
+<tr>
+<td>移动 RegService</td>
+<td><code>com.coloros.regservice</code></td>
+<td>卸载被拒，已禁用</td>
+<td><code>disabled-user</code></td>
+</tr>
+<tr>
+<td>OPPO OLC</td>
+<td><code>com.oplus.olc</code></td>
+<td>受 ROM 保护拦截</td>
+<td><code>default</code>（需 Dhizuku 或 Root）</td>
+</tr>
+<tr>
+<td>系统流量管理（按用户要求）</td>
+<td><code>com.oplus.trafficmonitor</code></td>
+<td>已禁用</td>
+<td><code>disabled-user</code></td>
+</tr>
+</tbody></table>
+<p>如需恢复上述任一被禁用的系统组件，执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adb shell pm <span class="built_in">enable</span> --user 0 &lt;包名&gt;</span><br></pre></td></tr></table></figure>
+
+  </div>
+</article>
+
+    <div class="blog-post-comments">
+        <div id="disqus_thread">
+            <noscript>加载评论需要在浏览器启用 JavaScript 脚本支持。</noscript>
+        </div>
+    </div>
+
+
+
+        
+          <div id="footer-post-container">
+  <div id="footer-post">
+
+    <div id="nav-footer" style="display: none">
+      <ul>
+         
+          <li><a href="/">首页</a></li>
+         
+          <li><a href="/archives/">归档</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="https://github.com/zfdang/">项目</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="https://zfdang.com">关于</a></li>
+        
+      </ul>
+    </div>
+
+    <div id="toc-footer" style="display: none">
+      <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%BD%E8%A1%8C-OPPO%EF%BC%88ColorOS%EF%BC%89%E5%85%8D-Root-%E4%BF%AE%E5%A4%8D-Google-%E8%B4%A6%E5%8F%B7%E7%99%BB%E5%BD%95%E5%A4%B1%E8%B4%A5%E4%B8%8E-Play-%E5%95%86%E5%BA%97%E6%97%A0%E6%B3%95%E6%9B%B4%E6%96%B0%E6%80%BB%E7%BB%93"><span class="toc-number">1.</span> <span class="toc-text">国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%BF%AB%E9%80%9F%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%EF%BC%88%E5%85%8D-Root%EF%BC%8CADB-%E7%9B%B4%E6%8E%A5%E6%81%A2%E5%A4%8D%EF%BC%89"><span class="toc-number">1.1.</span> <span class="toc-text">一、快速解决方案（免 Root，ADB 直接恢复）</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%80%E9%94%AE%E8%A7%A3%E9%99%A4-GMS-Play-%E5%95%86%E5%BA%97%E5%BA%95%E5%B1%82%E6%96%AD%E7%BD%91%E9%99%90%E5%88%B6"><span class="toc-number">1.1.1.</span> <span class="toc-text">1. 一键解除 GMS &#x2F; Play 商店底层断网限制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E8%8B%A5-Play-%E5%95%86%E5%BA%97%E4%BB%8D%E6%8F%90%E7%A4%BA%E6%97%A0%E6%B3%95%E6%9B%B4%E6%96%B0-%E9%87%8D%E8%AF%95"><span class="toc-number">1.1.2.</span> <span class="toc-text">2. 若 Play 商店仍提示无法更新 &#x2F; 重试</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%AA%8C%E8%AF%81%E4%B8%8E%E9%98%B2%E5%A4%8D%E5%8F%91"><span class="toc-number">1.1.3.</span> <span class="toc-text">3. 验证与防复发</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E9%97%AE%E9%A2%98%E7%8E%B0%E8%B1%A1%E4%B8%8E%E8%AE%BE%E5%A4%87%E7%8E%AF%E5%A2%83"><span class="toc-number">1.2.</span> <span class="toc-text">二、问题现象与设备环境</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%AE%8C%E6%95%B4%E6%8E%92%E6%9F%A5%E7%BB%8F%E8%BF%87%E4%B8%8E%E6%A0%B8%E5%BF%83%E5%8F%91%E7%8E%B0"><span class="toc-number">1.3.</span> <span class="toc-text">三、完整排查经过与核心发现</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%9F%BA%E7%A1%80%E6%8E%92%E9%9B%B7%EF%BC%9A%E7%B3%BB%E7%BB%9F%E6%97%B6%E9%97%B4%E3%80%81%E5%8C%85%E7%8A%B6%E6%80%81%E4%B8%8E%E4%BB%A3%E7%90%86%E5%87%BA%E5%8F%A3%E5%9D%87%E6%AD%A3%E5%B8%B8"><span class="toc-number">1.3.1.</span> <span class="toc-text">1. 基础排雷：系统时间、包状态与代理出口均正常</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%97%A5%E5%BF%97%E5%AE%9A%E4%BD%8D%E7%9B%B4%E6%8E%A5%E6%8A%A5%E9%94%99%EF%BC%9AGMS-%E5%9C%A8-6ms-%E5%86%85%E8%A2%AB%E5%BA%95%E5%B1%82%E6%8B%92%E7%BB%9D%E8%A7%A3%E6%9E%90-DNS"><span class="toc-number">1.3.2.</span> <span class="toc-text">2. 日志定位直接报错：GMS 在 6ms 内被底层拒绝解析 DNS</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%94%81%E5%AE%9A%E5%8E%82%E5%95%86%E6%8E%A7%E5%88%B6%E5%B1%82%E4%B8%8E%E5%BC%80%E6%BA%90%E6%96%B9%E6%A1%88%E5%AF%B9%E7%85%A7"><span class="toc-number">1.3.3.</span> <span class="toc-text">3. 锁定厂商控制层与开源方案对照</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%8F%8D%E6%B1%87%E7%BC%96-Battery-apk-%E7%A0%B4%E8%A7%A3%E2%80%9C%E7%8A%B6%E6%80%81%E5%8D%A1%E6%AD%BB%E2%80%9D%E6%AD%BB%E5%BE%AA%E7%8E%AF"><span class="toc-number">1.3.4.</span> <span class="toc-text">4. 反汇编 Battery.apk 破解“状态卡死”死循环</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-Play-%E5%95%86%E5%BA%97%E6%97%A0%E6%B3%95%E6%9B%B4%E6%96%B0%E7%9A%84%E4%BA%8C%E6%AC%A1%E6%8E%92%E6%9F%A5%E4%B8%8E%E6%94%B6%E5%B0%BE"><span class="toc-number">1.3.5.</span> <span class="toc-text">5. Play 商店无法更新的二次排查与收尾</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E9%99%84%EF%BC%9A%E5%9B%BD%E8%A1%8C%E9%81%A5%E6%B5%8B%E7%BB%84%E4%BB%B6%E6%B8%85%E7%90%86%E8%AE%B0%E5%BD%95%E4%B8%8E%E6%81%A2%E5%A4%8D%E5%91%BD%E4%BB%A4"><span class="toc-number">1.4.</span> <span class="toc-text">四、附：国行遥测组件清理记录与恢复命令</span></a></li></ol></li></ol>
+    </div>
+
+    <div id="share-footer" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&text=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&title=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&is_video=false&description=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结&body=Check out this article: https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/"><i class="fas fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&title=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&title=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&title=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&title=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&name=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://blog.zfdang.com/2026/12/fix-google-service-issue-in-coloros-17/&t=国行 OPPO（ColorOS）免 Root 修复 Google 账号登录失败与 Play 商店无法更新总结"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+
+    <div id="actions-footer">
+        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fas fa-bars fa-lg" aria-hidden="true"></i> 菜单</a>
+        <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fas fa-list fa-lg" aria-hidden="true"></i> 目录</a>
+        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fas fa-share-alt fa-lg" aria-hidden="true"></i> 分享</a>
+        <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fas fa-chevron-up fa-lg" aria-hidden="true"></i> 返回顶部</a>
+    </div>
+
+  </div>
+</div>
+
+        
+        <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy;
+    
+    
+    2016-2026
+    Zhengfa Dang
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+         
+          <li><a href="/">首页</a></li>
+         
+          <li><a href="/archives/">归档</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="https://github.com/zfdang/">项目</a></li>
+         
+          <li><a target="_blank" rel="noopener" href="https://zfdang.com">关于</a></li>
+        
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+    </div>
+    <!-- styles -->
+
+
+
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+
+
+    <!-- jquery -->
+ 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script> 
+
+
+
+
+<!-- clipboard -->
+
+  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script> 
+  
+  <script type="text/javascript">
+  $(function() {
+    // copy-btn HTML
+    var btn = "<span class=\"btn-copy tooltipped tooltipped-sw\" aria-label=\"复制到粘贴板!\">";
+    btn += '<i class="far fa-clone"></i>';
+    btn += '</span>'; 
+    // mount it!
+    $(".highlight table").before(btn);
+    var clip = new ClipboardJS('.btn-copy', {
+      text: function(trigger) {
+        return Array.from(trigger.nextElementSibling.querySelectorAll('.code')).reduce((str,it)=>str+it.innerText+'\n','')
+      }
+    });
+    clip.on('success', function(e) {
+      e.trigger.setAttribute('aria-label', "复制成功!");
+      e.clearSelection();
+    })
+  })
+  </script>
+
+
+<script src="/js/main.js"></script>
+
+<!-- search -->
+
+<!-- Google Analytics -->
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-6920954-2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'UA-6920954-2');
+    </script>
+
+<!-- Baidu Analytics -->
+
+<!-- Cloudflare Analytics -->
+
+<!-- Umami Analytics -->
+
+<!-- Disqus Comments -->
+
+    <script type="text/javascript">
+        var disqus_shortname = 'zhengfas-blog';
+
+        (function(){
+            var dsq = document.createElement('script');
+            dsq.type = 'text/javascript';
+            dsq.async = true;
+            dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        }());
+    </script>
+
+
+</body>
+</html>
