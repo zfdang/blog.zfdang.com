@@ -139,11 +139,6 @@ open_graph:
 mathjax:
   enabled: false
   
-# Fill in your Disqus Comments Shortname to enable Disqus comments.
-disqus:
-  enabled: enable
-  shortname: zhengfas-blog
-
 # Fill in your Google Analytics tracking ID to enable Google Analytics.
 google_analytics:
   enabled: enable
